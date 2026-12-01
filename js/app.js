@@ -242,6 +242,7 @@ var view = "home";
 function updProg() { document.querySelector(".progress").hidden = !(view === "verbs" || view === "today"); }
 function nav(v) {
   view = v;
+  document.body.dataset.view = v;
   $("home").hidden = v !== "home";
   $("sub-gram").hidden = v !== "gram";
   $("sub-read").hidden = v !== "read";
