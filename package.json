@@ -1,0 +1,14 @@
+{
+  "name": "english-con-lucho",
+  "version": "1.0.0",
+  "private": true,
+  "description": "English exercises with British-English audio: verbs, conjugation tables, grammar, paragraphs and printable worksheets.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node tests/smoke.js",
+    "audio:sentences": "node tools/audio/enumerate_sentences.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.48.0"
+  }
+}

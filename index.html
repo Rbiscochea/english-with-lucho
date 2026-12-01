@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English con lucho</title>
+<meta name="description" content="Ejercicios para aprender inglés: verbos, tablas de conjugación, gramática, párrafos y audio en inglés británico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="noprint">
+    <div>
+      <h1>English <span>con lucho</span></h1>
+      <p class="sub">Completa los espacios con el verbo conjugado.</p>
+      <p class="sub" id="ttsNote" hidden></p>
+    </div>
+    <div class="progress" aria-live="polite"><span id="progText"></span><div class="bar"><i id="progBar"></i></div></div>
+  </header>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <nav class="navbar noprint">
+    <button class="back" id="back" type="button" hidden></button>
+    <span class="crumb" id="crumb"></span>
+    <button class="printbtn" id="speed" type="button"></button>
+    <button class="printbtn" id="print" type="button">Hoja para imprimir</button>
+  </nav>
+
+  <div class="panel noprint" id="m-practice">
+  <section class="sheet datecard" id="dateCard">
+    <h2>Para empezar: ¿qué día es hoy?</h2>
+    <p class="sub">Escribe la fecha de hoy en inglés, como en este ejemplo: <b>Thursday, 22nd of October 2026</b></p>
+    <div class="actions">
+      <input class="gap datein" id="dateIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Fecha de hoy en inglés" placeholder="Today is...">
+      <button class="primary" id="dateCheck">Revisar</button>
+      <button id="dateShow">Ver respuesta</button>
+      <button class="say" id="saydate" type="button" aria-label="Escuchar la fecha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
+    </div>
+    <p class="msg" id="dateMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="home" id="home">
+    <button class="hcard" data-go="verbs" type="button"><h2>Verbos</h2><p>Conjuga cada verbo en presente, pasado y&nbsp;&#8209;ing.</p></button>
+    <button class="hcard" data-go="gram" type="button"><h2>Gram&aacute;tica</h2><p>Do, futuro, modales, cantidades y preguntas.</p></button>
+    <button class="hcard" data-go="read" type="button"><h2>Leer y escribir</h2><p>P&aacute;rrafos, preposiciones y el clima.</p></button>
+    <button class="hcard" data-go="today" type="button"><h2>Hoy</h2><p>La fecha de hoy y tu progreso.</p></button>
+  </div>
+
+  <div class="sublist" id="sub-gram" hidden>
+    <button class="row" data-go="aux" type="button"><span><b>Do / Would / Can</b><small>Preguntas y respuestas cortas</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="fut" type="button"><span><b>Futuro</b><small>Going to y will</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="mod" type="button"><span><b>Modales</b><small>Should, can, could y would</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="qty" type="button"><span><b>Cantidades</b><small>Some, any, many, much y a lot of</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="wh" type="button"><span><b>Preguntas</b><small>When, where, who, which y why</small></span><i>&rarr;</i></button>
+  </div>
+
+  <div class="sublist" id="sub-read" hidden>
+    <button class="row" data-go="par" type="button"><span><b>P&aacute;rrafos</b><small>Conjuga los verbos dentro de un texto</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="prep" type="button"><span><b>Prepositions</b><small>D&oacute;nde est&aacute; la pelota, en 3D</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="wx" type="button"><span><b>El clima</b><small>What's the weather today?</small></span><i>&rarr;</i></button>
+  </div>
+
+  <div class="panel" id="p-verbs">
+  <div class="tabs" id="vtabs">
+    <button class="tab" data-t="frases" aria-selected="true">Frases</button>
+    <button class="tab" data-t="tabla" aria-selected="false">Tabla</button>
+  </div>
+  <main class="sheet" id="sheet">
+    <div class="vhead"><h2 class="pair" id="pair" style="margin:0"></h2><button class="say" id="sayVerb" type="button" aria-label="Escuchar el verbo en inglés británico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><span class="es" id="es"></span></div>
+    <p class="note" id="note" hidden></p>
+    <div class="lines" id="lines"></div>
+    <div class="actions">
+      <button class="primary" id="check">Revisar</button>
+      <button id="show">Ver respuestas</button>
+      <button id="again">Otro ejemplo</button>
+      <button id="next">Siguiente verbo</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </main>
+
+  <section class="sheet" id="tableSheet" hidden>
+    <div class="vhead"><h2 class="pair" id="tblVerb" style="margin:0"></h2><span class="es" id="tblEs"></span></div>
+    <p class="note">Escribe solo el verbo en cada casilla. En Continuo ya tienes el am / is / are: escribe la forma con -ing. No hace falta rellenarla toda: Revisar corrige lo que hayas escrito. En Futuro vale will + verbo o am / is / are going to + verbo.</p>
+    <div class="table-wrap ttable-wrap">
+      <table class="ttable">
+        <thead><tr><th></th><th>Presente</th><th>Continuo</th><th>Pasado</th><th>Participio</th><th>Futuro</th></tr></thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+    <p class="hint swipehint">Desliza la tabla hacia los lados para ver todas las columnas.</p>
+    <div class="actions">
+      <button class="primary" id="tblCheck">Revisar</button>
+      <button id="tblShow">Ver respuestas</button>
+      <button id="tblClear">Limpiar</button>
+      <button id="tblNext">Siguiente verbo</button>
+    </div>
+    <p class="msg" id="tblMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Todos los verbos</h2>
+    <div class="chips" id="chips"></div>
+    <button class="reset" id="reset">Borrar mi progreso</button>
+  </section>
+  </div>
+
+  <div class="panel" id="p-aux" hidden>
+    <div class="sheet">
+      <div class="tabs" id="aux-types">
+        <button class="tab" data-t="" aria-selected="true">Todas</button>
+        <button class="tab" data-t="do" aria-selected="false">Do / Does</button>
+        <button class="tab" data-t="would" aria-selected="false">Would</button>
+        <button class="tab" data-t="can" aria-selected="false">Can</button>
+      </div>
+      <div class="vhead"><h2 class="pair" id="aux-title" style="margin:0"></h2></div>
+      <p class="note" id="aux-note"></p>
+      <div class="lines" id="aux-lines"></div>
+      <div class="actions">
+        <button class="primary" id="aux-check">Revisar</button>
+        <button id="aux-show">Ver respuestas</button>
+        <button id="aux-next">Otra pregunta</button>
+        <span class="score" id="aux-score"></span>
+      </div>
+      <p class="msg" id="aux-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <div class="panel" id="p-wh" hidden>
+    <div class="sheet">
+      <p class="qhelp">Elige la palabra que completa la pregunta.</p>
+      <div id="wh-prompt"></div>
+      <div class="opts" id="wh-opts"></div>
+      <p class="msg" id="wh-msg" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="say" id="wh-say" type="button" hidden aria-label="Escuchar la frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><button class="primary" id="wh-next" hidden>Siguiente</button><span class="score" id="wh-score"></span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-wx" hidden>
+    <div class="sheet">
+      <p class="qhelp">Mira el dibujo y elige cómo está el clima.</p>
+      <div id="wx-prompt"></div>
+      <div class="opts" id="wx-opts"></div>
+      <p class="msg" id="wx-msg" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="say" id="wx-say" type="button" hidden aria-label="Escuchar la frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><button class="primary" id="wx-next" hidden>Siguiente</button><span class="score" id="wx-score"></span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-par" hidden>
+    <div class="sheet">
+      <div class="tabs" id="par-types"><button class="tab" data-t="" aria-selected="true">Todos</button><button class="tab" data-t="past" aria-selected="false">Pasado</button><button class="tab" data-t="present" aria-selected="false">Presente</button><button class="tab" data-t="future" aria-selected="false">Futuro</button></div>
+      <div class="vhead"><h2 class="pair" id="par-title" style="margin:0"></h2><button class="say" id="par-say" type="button" aria-label="Escuchar"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div>
+      <p class="note" id="par-note"></p>
+      <div class="" id="par-lines"></div>
+      <div class="actions">
+        <button class="primary" id="par-check">Revisar</button>
+        <button id="par-show">Ver respuestas</button>
+        <button id="par-next">Otro</button>
+        <span class="score" id="par-score"></span>
+      </div>
+      <p class="msg" id="par-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel" id="p-fut" hidden>
+    <div class="sheet">
+      <div class="tabs" id="fut-types"><button class="tab" data-t="" aria-selected="true">Todas</button><button class="tab" data-t="going" aria-selected="false">Going to</button><button class="tab" data-t="will" aria-selected="false">Will</button></div>
+      <div class="vhead"><h2 class="pair" id="fut-title" style="margin:0"></h2></div>
+      <p class="note" id="fut-note"></p>
+      <div class="lines" id="fut-lines"></div>
+      <div class="actions">
+        <button class="primary" id="fut-check">Revisar</button>
+        <button id="fut-show">Ver respuestas</button>
+        <button id="fut-next">Otro</button>
+        <span class="score" id="fut-score"></span>
+      </div>
+      <p class="msg" id="fut-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="panel" id="p-mod" hidden>
+    <div class="sheet">
+      <p class="qhelp">Elige la palabra que completa la frase. Fíjate en el tipo: consejo, habilidad, petición...</p>
+      <details class="rules"><summary>Reglas r&aacute;pidas</summary><ul><li><b>should</b>: consejo. You should go to bed.</li><li><b>can</b>: poder, habilidad, permiso. I can swim.</li><li><b>could</b>: pasado de can, o petición educada. Could you help me?</li><li><b>would</b>: ofertas, deseos y peticiones educadas. Would you like some tea?</li></ul></details>
+      <div id="mod-prompt"></div>
+      <div class="opts" id="mod-opts"></div>
+      <p class="msg" id="mod-msg" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="say" id="mod-say" type="button" hidden aria-label="Escuchar"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><button class="primary" id="mod-next" hidden>Siguiente</button><span class="score" id="mod-score"></span></div>
+    </div>
+  </div>
+  <div class="panel" id="p-qty" hidden>
+    <div class="sheet">
+      <p class="qhelp">Elige la palabra que completa la frase. Algunas frases tienen más de una respuesta correcta.</p>
+      <details class="rules"><summary>Reglas r&aacute;pidas</summary><ul><li><b>some</b>: frases afirmativas, ofertas y peticiones.</li><li><b>any</b>: frases negativas y preguntas.</li><li><b>many</b>: cosas que se cuentan (apples, people). How many...?</li><li><b>much</b>: cosas que no se cuentan (water, money). How much...?</li><li><b>a lot of</b>: sirve para las dos, sobre todo en frases afirmativas.</li></ul></details>
+      <div id="qty-prompt"></div>
+      <div class="opts" id="qty-opts"></div>
+      <p class="msg" id="qty-msg" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="say" id="qty-say" type="button" hidden aria-label="Escuchar"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><button class="primary" id="qty-next" hidden>Siguiente</button><span class="score" id="qty-score"></span></div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-prep" hidden>
+    <div class="sheet">
+      <p class="qhelp">Mira el dibujo y elige dónde está la pelota.</p>
+      <div id="prep-prompt"></div>
+      <div class="opts" id="prep-opts"></div>
+      <p class="msg" id="prep-msg" role="status" aria-live="polite"></p>
+      <div class="actions"><button class="say" id="prep-say" type="button" hidden aria-label="Escuchar la frase"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><button class="primary" id="prep-next" hidden>Siguiente</button><span class="score" id="prep-score"></span></div>
+    </div>
+  </div>
+  </div>
+
+  <div class="panel" id="m-sheet" hidden>
+    <section class="sheet noprint">
+      <h2 style="margin:0">Crea una hoja de ejercicios</h2>
+      <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Para imprimirla usa Ctrl+P (Cmd+P en Mac): solo se imprime la hoja.</p>
+      <fieldset class="group">
+        <legend>Qué ejercicios incluir</legend>
+        <div class="field">
+          <label><input type="checkbox" id="ws-sec-date" checked> La fecha de hoy</label>
+          <label><input type="checkbox" id="ws-sec-verbs" checked> Verbos</label>
+          <label><input type="checkbox" id="ws-sec-wh" checked> Preguntas (When, Where...)</label>
+          <label><input type="checkbox" id="ws-sec-prep" checked> Prepositions</label>
+          <label><input type="checkbox" id="ws-sec-aux" checked> Do / Would / Can</label>
+          <label><input type="checkbox" id="ws-sec-wx" checked> El clima</label>
+          <label><input type="checkbox" id="ws-sec-par" checked> P&aacute;rrafos</label>
+          <label><input type="checkbox" id="ws-sec-fut" checked> Futuro</label>
+          <label><input type="checkbox" id="ws-sec-mod" checked> Modales</label>
+          <label><input type="checkbox" id="ws-sec-qty" checked> Cantidades</label>
+        </div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Verbos</legend>
+        <div class="field">
+          <label for="ws-n">Elegir al azar</label><input type="number" id="ws-n" min="1" max="100" value="8">
+          <button id="ws-rand">Elegir</button><button id="ws-all">Todos</button><button id="ws-none">Ninguno</button>
+          <span class="hint" id="ws-selcount"></span>
+        </div>
+        <div class="chips" id="ws-chips"></div>
+        <div class="field"><label><input type="checkbox" id="ws-hidepast"> Ocultar el pasado en el título (más difícil)</label></div>
+      </fieldset>
+      <fieldset class="group">
+        <legend>Cuántas preguntas</legend>
+        <div class="field">
+          <label for="ws-nwh">Preguntas When/Where...</label><input type="number" id="ws-nwh" min="1" max="15" value="8">
+          <label for="ws-nprep">Dibujos de prepositions</label><input type="number" id="ws-nprep" min="1" max="14" value="8">
+          <label for="ws-naux">Do / Would / Can</label><input type="number" id="ws-naux" min="1" max="15" value="6">
+          <label for="ws-npar">P&aacute;rrafos</label><input type="number" id="ws-npar" min="1" max="3" value="1">
+          <label for="ws-nfut">Futuro</label><input type="number" id="ws-nfut" min="1" max="12" value="4">
+          <label for="ws-nmod">Modales</label><input type="number" id="ws-nmod" min="1" max="29" value="8">
+          <label for="ws-nqty">Cantidades</label><input type="number" id="ws-nqty" min="1" max="36" value="8">
+        </div>
+      </fieldset>
+      <div class="field"><label><input type="checkbox" id="ws-key" checked> Añadir hoja de respuestas en una página aparte</label></div>
+      <div class="actions"><button class="primary" id="ws-gen">Generar hoja</button></div>
+      <p class="msg" id="ws-msg" role="status" aria-live="polite"></p>
+    </section>
+    <article class="paper" id="paper" hidden></article>
+  </div>
+</div>
+
+<!-- three.js draws the 3D preposition scenes. Without it the app falls back to flat drawings. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
