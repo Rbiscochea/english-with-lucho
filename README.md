@@ -47,7 +47,7 @@ La prueba revisa que cada frase tenga audio en las dos velocidades, que la tabla
 
 ```
 index.html            Estructura de la página
-css/styles.css        Estilos (claro y oscuro)
+css/styles.css        Estilos (tema retro de videojuego)
 js/app.js             Toda la lógica: datos, ejercicios, navegación y reproductor de audio
 audio/                Audio en velocidad normal (sprites .mp3 + index.json)
 audio/slow/           Audio en velocidad lenta
@@ -90,6 +90,6 @@ Generar las 3.296 frases desde cero tarda de 2 a 3 horas en una CPU de 4 núcleo
 
 - Voz: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (licencia Apache-2.0), usada a través de los paquetes de npm `kokoro-q8-shards` y `kokoro-local-runtime` y del paquete de Python `kokoro-onnx`.
 - Escenas en 3D: [three.js](https://threejs.org) (MIT), cargado desde cdnjs.
-- Tipografías: Bricolage Grotesque y Figtree, de Google Fonts.
+- Tipografías: Press Start 2P, Silkscreen, Jersey 15 e IBM Plex Mono, de Google Fonts (licencia OFL).
 
 Aún no se ha elegido una licencia para el código. Añade un archivo `LICENSE` antes de hacer público el repositorio si quieres que otras personas puedan reutilizarlo.

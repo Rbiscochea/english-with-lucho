@@ -2,23 +2,30 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#0b0d0b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>English con lucho</title>
 <meta name="description" content="Ejercicios para aprender inglés: verbos, tablas de conjugación, gramática, párrafos y audio en inglés británico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Jersey+15&family=Press+Start+2P&family=Silkscreen&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-view="home">
 <div class="wrap">
   <header class="noprint">
-    <div>
-      <h1>English <span>con lucho</span></h1>
-      <p class="sub">Completa los espacios con el verbo conjugado.</p>
-      <p class="sub" id="ttsNote" hidden></p>
+    <div class="logo">
+      <div class="logo-bar" aria-hidden="true"><span>PLAYER_1.EXE</span><span class="hearts"><svg class="pix pix-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/><path fill="#fff" d="M1 1h1v1h-1zM1 2h1v1h-1z"/><path fill="#ef4136" d="M2 1h1v1h-1zM6 1h2v1h-2zM2 2h2v1h-2zM5 2h3v1h-3zM1 3h7v1h-7zM2 4h5v1h-5zM3 5h3v1h-3zM4 6h1v1h-1z"/></svg><svg class="pix pix-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/><path fill="#fff" d="M1 1h1v1h-1zM1 2h1v1h-1z"/><path fill="#ef4136" d="M2 1h1v1h-1zM6 1h2v1h-2zM2 2h2v1h-2zM5 2h3v1h-3zM1 3h7v1h-7zM2 4h5v1h-5zM3 5h3v1h-3zM4 6h1v1h-1z"/></svg><svg class="pix pix-heart" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M1 0h2v1h-2zM6 0h2v1h-2zM0 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1z"/><path fill="#fff" d="M1 1h1v1h-1zM1 2h1v1h-1z"/><path fill="#ef4136" d="M2 1h1v1h-1zM6 1h2v1h-2zM2 2h2v1h-2zM5 2h3v1h-3zM1 3h7v1h-7zM2 4h5v1h-5zM3 5h3v1h-3zM4 6h1v1h-1z"/></svg></span></div>
+      <div class="logo-body">
+        <svg class="pix pix-bolt" viewBox="0 0 8 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M4 0h4v1h-4zM3 1h1v1h-1zM7 1h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM5 3h1v1h-1zM0 4h1v1h-1zM5 4h3v1h-3zM0 5h3v1h-3zM7 5h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM4 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM0 10h2v1h-2z"/><path fill="#ffd21f" d="M4 1h3v1h-3zM3 2h3v1h-3zM2 3h3v1h-3zM1 4h4v1h-4zM3 5h4v1h-4zM3 6h3v1h-3zM2 7h2v1h-2zM2 8h1v1h-1zM1 9h1v1h-1z"/></svg>
+        <div>
+          <h1>English <span>con lucho</span></h1>
+          <p class="sub"><span class="blink" aria-hidden="true">&#9654;</span> Completa los espacios con el verbo conjugado.</p>
+          <p class="sub" id="ttsNote" hidden></p>
+        </div>
+      </div>
     </div>
-    <div class="progress" aria-live="polite"><span id="progText"></span><div class="bar"><i id="progBar"></i></div></div>
+    <div class="progress" aria-live="polite"><span class="xp" aria-hidden="true">XP</span><span id="progText"></span><div class="bar"><i id="progBar"></i></div></div>
   </header>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -30,7 +37,7 @@
   </nav>
 
   <div class="panel noprint" id="m-practice">
-  <section class="sheet datecard" id="dateCard">
+  <section class="sheet datecard" id="dateCard" data-win="HOY.EXE">
     <h2>Para empezar: ¿qué día es hoy?</h2>
     <p class="sub">Escribe la fecha de hoy en inglés, como en este ejemplo: <b>Thursday, 22nd of October 2026</b></p>
     <div class="actions">
@@ -43,24 +50,25 @@
   </section>
 
   <div class="home" id="home">
-    <button class="hcard" data-go="verbs" type="button"><h2>Verbos</h2><p>Conjuga cada verbo en presente, pasado y&nbsp;&#8209;ing.</p></button>
-    <button class="hcard" data-go="gram" type="button"><h2>Gram&aacute;tica</h2><p>Do, futuro, modales, cantidades y preguntas.</p></button>
-    <button class="hcard" data-go="read" type="button"><h2>Leer y escribir</h2><p>P&aacute;rrafos, preposiciones y el clima.</p></button>
-    <button class="hcard" data-go="today" type="button"><h2>Hoy</h2><p>La fecha de hoy y tu progreso.</p></button>
+    <p class="dialog"><b>LUCHO:</b> ¡Hola! Elige un mundo para empezar a jugar. <span class="blink" aria-hidden="true">&#9660;</span></p>
+    <button class="hcard" data-go="verbs" data-win="VERBOS.EXE" type="button"><span class="hicon"><svg class="pix pix-book" viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M1 0h10v1h-10zM0 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM3 3h6v1h-6zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM3 5h5v1h-5zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM2 9h10v1h-10zM0 10h2v1h-2z"/><path fill="#3a7bd5" d="M1 1h10v1h-10zM1 2h1v1h-1zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM1 7h10v1h-10zM1 8h1v1h-1zM1 9h1v1h-1z"/><path fill="#fff" d="M2 2h8v1h-8zM2 3h1v1h-1zM9 3h1v1h-1zM2 4h8v1h-8zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h8v1h-8z"/><path fill="#e4f2dc" d="M2 8h9v1h-9z"/></svg></span><h2>Verbos</h2><p>Conjuga cada verbo en presente, pasado y&nbsp;&#8209;ing.</p></button>
+    <button class="hcard" data-go="gram" data-win="GRAMATICA.EXE" type="button"><span class="hicon"><svg class="pix pix-star" viewBox="0 0 12 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M5 0h2v1h-2zM4 1h1v1h-1zM7 1h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM0 3h4v1h-4zM8 3h4v1h-4zM0 4h1v1h-1zM11 4h1v1h-1zM1 5h1v1h-1zM5 5h2v1h-2zM10 5h1v1h-1zM2 6h1v1h-1zM9 6h1v1h-1zM2 7h1v1h-1zM5 7h2v1h-2zM9 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM10 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM1 10h2v1h-2zM9 10h2v1h-2z"/><path fill="#ffd21f" d="M5 1h2v1h-2zM5 2h2v1h-2zM4 3h4v1h-4zM1 4h10v1h-10zM2 5h3v1h-3zM7 5h3v1h-3zM3 6h6v1h-6zM3 7h2v1h-2zM7 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM2 9h1v1h-1zM9 9h1v1h-1z"/></svg></span><h2>Gram&aacute;tica</h2><p>Do, futuro, modales, cantidades y preguntas.</p></button>
+    <button class="hcard" data-go="read" data-win="LEER.EXE" type="button"><span class="hicon"><svg class="pix pix-letter" viewBox="0 0 12 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M0 0h12v1h-12zM0 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM5 4h2v1h-2zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h12v1h-12z"/><path fill="#3fb56b" d="M1 1h1v1h-1zM10 1h1v1h-1zM2 2h1v1h-1zM9 2h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM7 4h1v1h-1zM5 5h2v1h-2z"/><path fill="#fff" d="M2 1h8v1h-8zM1 2h1v1h-1zM3 2h6v1h-6zM10 2h1v1h-1zM1 3h2v1h-2zM4 3h4v1h-4zM9 3h2v1h-2zM1 4h3v1h-3zM8 4h3v1h-3zM1 5h4v1h-4zM7 5h4v1h-4zM1 6h10v1h-10zM1 7h10v1h-10z"/></svg></span><h2>Leer y escribir</h2><p>P&aacute;rrafos, preposiciones y el clima.</p></button>
+    <button class="hcard" data-go="today" data-win="HOY.EXE" type="button"><span class="hicon"><svg class="pix pix-cal" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="#111" d="M2 0h1v1h-1zM9 0h1v1h-1zM0 1h12v1h-12zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h12v1h-12zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM6 9h3v1h-3zM11 9h1v1h-1zM0 10h1v1h-1zM6 10h3v1h-3zM11 10h1v1h-1zM0 11h12v1h-12z"/><path fill="#ef4136" d="M1 2h10v1h-10z"/><path fill="#fff" d="M1 4h10v1h-10zM1 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM7 5h1v1h-1zM9 5h2v1h-2zM1 6h10v1h-10zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM9 7h2v1h-2zM1 8h10v1h-10zM1 9h1v1h-1zM3 9h1v1h-1zM5 9h1v1h-1zM9 9h2v1h-2zM1 10h5v1h-5zM9 10h2v1h-2z"/></svg></span><h2>Hoy</h2><p>La fecha de hoy y tu progreso.</p></button>
   </div>
 
   <div class="sublist" id="sub-gram" hidden>
-    <button class="row" data-go="aux" type="button"><span><b>Do / Would / Can</b><small>Preguntas y respuestas cortas</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="fut" type="button"><span><b>Futuro</b><small>Going to y will</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="mod" type="button"><span><b>Modales</b><small>Should, can, could y would</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="qty" type="button"><span><b>Cantidades</b><small>Some, any, many, much y a lot of</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="wh" type="button"><span><b>Preguntas</b><small>When, where, who, which y why</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="aux" type="button"><span><b>Do / Would / Can</b><small>Preguntas y respuestas cortas</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="fut" type="button"><span><b>Futuro</b><small>Going to y will</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="mod" type="button"><span><b>Modales</b><small>Should, can, could y would</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="qty" type="button"><span><b>Cantidades</b><small>Some, any, many, much y a lot of</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="wh" type="button"><span><b>Preguntas</b><small>When, where, who, which y why</small></span><i aria-hidden="true">&#9654;</i></button>
   </div>
 
   <div class="sublist" id="sub-read" hidden>
-    <button class="row" data-go="par" type="button"><span><b>P&aacute;rrafos</b><small>Conjuga los verbos dentro de un texto</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="prep" type="button"><span><b>Prepositions</b><small>D&oacute;nde est&aacute; la pelota, en 3D</small></span><i>&rarr;</i></button>
-    <button class="row" data-go="wx" type="button"><span><b>El clima</b><small>What's the weather today?</small></span><i>&rarr;</i></button>
+    <button class="row" data-go="par" type="button"><span><b>P&aacute;rrafos</b><small>Conjuga los verbos dentro de un texto</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="prep" type="button"><span><b>Prepositions</b><small>D&oacute;nde est&aacute; la pelota, en 3D</small></span><i aria-hidden="true">&#9654;</i></button>
+    <button class="row" data-go="wx" type="button"><span><b>El clima</b><small>What's the weather today?</small></span><i aria-hidden="true">&#9654;</i></button>
   </div>
 
   <div class="panel" id="p-verbs">
@@ -68,7 +76,7 @@
     <button class="tab" data-t="frases" aria-selected="true">Frases</button>
     <button class="tab" data-t="tabla" aria-selected="false">Tabla</button>
   </div>
-  <main class="sheet" id="sheet">
+  <main class="sheet" id="sheet" data-win="VERBOS.EXE">
     <div class="vhead"><h2 class="pair" id="pair" style="margin:0"></h2><button class="say" id="sayVerb" type="button" aria-label="Escuchar el verbo en inglés británico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button><span class="es" id="es"></span></div>
     <p class="note" id="note" hidden></p>
     <div class="lines" id="lines"></div>
@@ -81,7 +89,7 @@
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
   </main>
 
-  <section class="sheet" id="tableSheet" hidden>
+  <section class="sheet" id="tableSheet" hidden data-win="TABLA.EXE">
     <div class="vhead"><h2 class="pair" id="tblVerb" style="margin:0"></h2><span class="es" id="tblEs"></span></div>
     <p class="note">Escribe solo el verbo en cada casilla. En Continuo ya tienes el am / is / are: escribe la forma con -ing. No hace falta rellenarla toda: Revisar corrige lo que hayas escrito. En Futuro vale will + verbo o am / is / are going to + verbo.</p>
     <div class="table-wrap ttable-wrap">
@@ -100,7 +108,7 @@
     <p class="msg" id="tblMsg" role="status" aria-live="polite"></p>
   </section>
 
-  <section>
+  <section class="allverbs">
     <h2>Todos los verbos</h2>
     <div class="chips" id="chips"></div>
     <button class="reset" id="reset">Borrar mi progreso</button>
@@ -108,7 +116,7 @@
   </div>
 
   <div class="panel" id="p-aux" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="DO_WOULD_CAN.EXE">
       <div class="tabs" id="aux-types">
         <button class="tab" data-t="" aria-selected="true">Todas</button>
         <button class="tab" data-t="do" aria-selected="false">Do / Does</button>
@@ -129,7 +137,7 @@
   </div>
 
   <div class="panel" id="p-wh" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="PREGUNTAS.EXE">
       <p class="qhelp">Elige la palabra que completa la pregunta.</p>
       <div id="wh-prompt"></div>
       <div class="opts" id="wh-opts"></div>
@@ -139,7 +147,7 @@
   </div>
 
   <div class="panel" id="p-wx" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="EL_CLIMA.EXE">
       <p class="qhelp">Mira el dibujo y elige cómo está el clima.</p>
       <div id="wx-prompt"></div>
       <div class="opts" id="wx-opts"></div>
@@ -149,7 +157,7 @@
   </div>
 
   <div class="panel" id="p-par" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="PARRAFOS.EXE">
       <div class="tabs" id="par-types"><button class="tab" data-t="" aria-selected="true">Todos</button><button class="tab" data-t="past" aria-selected="false">Pasado</button><button class="tab" data-t="present" aria-selected="false">Presente</button><button class="tab" data-t="future" aria-selected="false">Futuro</button></div>
       <div class="vhead"><h2 class="pair" id="par-title" style="margin:0"></h2><button class="say" id="par-say" type="button" aria-label="Escuchar"> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button></div>
       <p class="note" id="par-note"></p>
@@ -164,7 +172,7 @@
     </div>
   </div>
   <div class="panel" id="p-fut" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="FUTURO.EXE">
       <div class="tabs" id="fut-types"><button class="tab" data-t="" aria-selected="true">Todas</button><button class="tab" data-t="going" aria-selected="false">Going to</button><button class="tab" data-t="will" aria-selected="false">Will</button></div>
       <div class="vhead"><h2 class="pair" id="fut-title" style="margin:0"></h2></div>
       <p class="note" id="fut-note"></p>
@@ -179,7 +187,7 @@
     </div>
   </div>
   <div class="panel" id="p-mod" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="MODALES.EXE">
       <p class="qhelp">Elige la palabra que completa la frase. Fíjate en el tipo: consejo, habilidad, petición...</p>
       <details class="rules"><summary>Reglas r&aacute;pidas</summary><ul><li><b>should</b>: consejo. You should go to bed.</li><li><b>can</b>: poder, habilidad, permiso. I can swim.</li><li><b>could</b>: pasado de can, o petición educada. Could you help me?</li><li><b>would</b>: ofertas, deseos y peticiones educadas. Would you like some tea?</li></ul></details>
       <div id="mod-prompt"></div>
@@ -189,7 +197,7 @@
     </div>
   </div>
   <div class="panel" id="p-qty" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="CANTIDADES.EXE">
       <p class="qhelp">Elige la palabra que completa la frase. Algunas frases tienen más de una respuesta correcta.</p>
       <details class="rules"><summary>Reglas r&aacute;pidas</summary><ul><li><b>some</b>: frases afirmativas, ofertas y peticiones.</li><li><b>any</b>: frases negativas y preguntas.</li><li><b>many</b>: cosas que se cuentan (apples, people). How many...?</li><li><b>much</b>: cosas que no se cuentan (water, money). How much...?</li><li><b>a lot of</b>: sirve para las dos, sobre todo en frases afirmativas.</li></ul></details>
       <div id="qty-prompt"></div>
@@ -200,7 +208,7 @@
   </div>
 
   <div class="panel" id="p-prep" hidden>
-    <div class="sheet">
+    <div class="sheet" data-win="PREPOSITIONS.EXE">
       <p class="qhelp">Mira el dibujo y elige dónde está la pelota.</p>
       <div id="prep-prompt"></div>
       <div class="opts" id="prep-opts"></div>
@@ -211,7 +219,7 @@
   </div>
 
   <div class="panel" id="m-sheet" hidden>
-    <section class="sheet noprint">
+    <section class="sheet noprint" data-win="IMPRIMIR.EXE">
       <h2 style="margin:0">Crea una hoja de ejercicios</h2>
       <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Para imprimirla usa Ctrl+P (Cmd+P en Mac): solo se imprime la hoja.</p>
       <fieldset class="group">
