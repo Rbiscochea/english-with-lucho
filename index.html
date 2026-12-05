@@ -221,7 +221,7 @@
   <div class="panel" id="m-sheet" hidden>
     <section class="sheet noprint" data-win="IMPRIMIR.EXE">
       <h2 style="margin:0">Crea una hoja de ejercicios</h2>
-      <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Para imprimirla usa Ctrl+P (Cmd+P en Mac): solo se imprime la hoja.</p>
+      <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Después pulsa "Descargar PDF" para guardarla o "Imprimir" para mandarla a la impresora.</p>
       <fieldset class="group">
         <legend>Qué ejercicios incluir</legend>
         <div class="field">
@@ -263,6 +263,11 @@
       <div class="actions"><button class="primary" id="ws-gen">Generar hoja</button></div>
       <p class="msg" id="ws-msg" role="status" aria-live="polite"></p>
     </section>
+    <div class="actions ws-out noprint" id="ws-out" hidden>
+      <button class="primary" id="ws-pdf" type="button">Descargar PDF</button>
+      <button id="ws-print" type="button">Imprimir</button>
+      <span class="hint" id="ws-pdfmsg" role="status" aria-live="polite"></span>
+    </div>
     <article class="paper" id="paper" hidden></article>
   </div>
 </div>

@@ -13,7 +13,7 @@ Ejercicios para aprender inglés, pensados para practicar en el móvil. Todo fun
 | **Gramática** | Do / does / would / can, futuro (going to y will), modales (should, can, could, would), cantidades (some, any, many, much, a lot of) y palabras de pregunta. |
 | **Leer y escribir** | Párrafos para conjugar, preposiciones con escenas en 3D y el clima. |
 | **Hoy** | La fecha de hoy en inglés y el progreso. |
-| **Hoja para imprimir** | Genera una hoja de ejercicios con su hoja de respuestas. |
+| **Hoja para imprimir** | Genera una hoja de ejercicios con su hoja de respuestas, que se puede descargar en PDF (también desde el móvil) o imprimir. |
 
 Cada frase tiene un botón de altavoz con audio grabado (voz británica femenina, `bf_emma` de Kokoro) en dos velocidades: **lenta** (por defecto) y **normal**.
 
@@ -35,7 +35,7 @@ npx playwright install chromium
 npm test
 ```
 
-La prueba revisa que cada frase tenga audio en las dos velocidades, que la tabla corrija solo lo rellenado, que el quiz de modales funcione, que la hoja imprimible se genere y que no haya errores de JavaScript ni desbordamiento horizontal en un móvil.
+La prueba revisa que cada frase tenga audio en las dos velocidades, que la tabla corrija solo lo rellenado, que el quiz de modales funcione, que la hoja imprimible se genere y se descargue en PDF, y que no haya errores de JavaScript ni desbordamiento horizontal en un móvil.
 
 ## Publicarlo en GitHub Pages
 
@@ -52,6 +52,7 @@ js/app.js             Toda la lógica: datos, ejercicios, navegación y reproduc
 audio/                Audio en velocidad normal (sprites .mp3 + index.json)
 audio/slow/           Audio en velocidad lenta
 tools/audio/          Scripts para regenerar el audio
+js/vendor/            html2canvas y jsPDF (licencia MIT), para descargar la hoja en PDF; se cargan solo al pulsar el botón
 tests/smoke.js        Prueba de humo con Playwright
 ```
 

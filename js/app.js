@@ -1436,10 +1436,112 @@ function wsGen() {
   }
   if (on("ws-key")) html += '<div class="ws-key"><h2>Answer key</h2>' + key + "</div>";
   $("paper").innerHTML = html; $("paper").hidden = false;
-  msg.textContent = "Hoja lista. Usa Ctrl+P (Cmd+P en Mac) para imprimirla."; msg.className = "msg good";
-  $("paper").scrollIntoView({ behavior: "smooth", block: "start" });
+  msg.textContent = "Hoja lista. Pulsa \u201cDescargar PDF\u201d para guardarla o \u201cImprimir\u201d."; msg.className = "msg good";
+  $("ws-out").hidden = false; $("ws-pdfmsg").textContent = "";
+  $("ws-out").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("ws-gen").onclick = wsGen;
+
+/* ---- Download the worksheet as a PDF file ----
+   Works on phones too (no Ctrl+P needed). The libraries are only loaded when
+   the button is pressed. Each A4 page is drawn on its own canvas, so phones
+   with small canvas limits (iPhone) can still make long worksheets, and the
+   page breaks never cut an exercise in half. */
+var PDF_LIBS = ["js/vendor/html2canvas.min.js", "js/vendor/jspdf.umd.min.js"], pdfLibs = null, pdfBusy = false;
+function loadScript(src) {
+  return new Promise(function (ok, fail) {
+    var el = document.createElement("script");
+    el.src = src; el.onload = ok; el.onerror = function () { fail(new Error("No se pudo cargar " + src)); };
+    document.head.appendChild(el);
+  });
+}
+function loadPdfLibs() {
+  if (window.html2canvas && window.jspdf) return Promise.resolve();
+  if (!pdfLibs) pdfLibs = Promise.all(PDF_LIBS.map(loadScript)).catch(function (e) { pdfLibs = null; throw e; });
+  return pdfLibs;
+}
+// SVG drawings get their colours from the stylesheet; copy them onto the
+// elements so the canvas renderer (which draws SVGs as images) keeps them.
+var SVG_PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-linejoin", "stroke-linecap", "stroke-dasharray", "opacity", "font-size", "font-family", "font-weight"];
+function inlineSvgStyles(root) {
+  root.querySelectorAll("svg, svg *").forEach(function (el) {
+    var cs = getComputedStyle(el);
+    SVG_PROPS.forEach(function (p) { var v = cs.getPropertyValue(p); if (v) el.style.setProperty(p, v); });
+  });
+}
+// Where each page starts, in px from the top of the sheet. Blocks are never
+// split; a heading stays with what follows; the answer key starts a new page.
+function pdfBreaks(sheet, pageH) {
+  var base = sheet.getBoundingClientRect().top, start = 0, breaks = [0];
+  var atoms = Array.prototype.map.call(sheet.querySelectorAll(
+    ".ws-head, h3, .ws-ins, .ws-box, .ws-item, .ws-qs > li, .ws-fig, .ws-key, .ws-key h2, .ws-key h4, .ws-key li, .ws-key p"), function (el) {
+    var r = el.getBoundingClientRect();
+    return { top: r.top - base, bottom: r.bottom - base, head: /^H[234]$/.test(el.tagName) || el.classList.contains("ws-ins") || el.classList.contains("ws-box"), force: el.classList.contains("ws-key") };
+  });
+  atoms.forEach(function (a, i) {
+    if (a.force) { if (a.top > start) { start = a.top; breaks.push(start); } return; }
+    while (a.bottom > start + pageH) {
+      var cut = a.top, j = i;
+      while (j > 0 && atoms[j - 1].head && !atoms[j - 1].force && atoms[j - 1].top > start) { j--; cut = atoms[j].top; }
+      if (cut <= start) cut = start + pageH;   // taller than a page: cut it
+      start = cut; breaks.push(start);
+    }
+  });
+  return breaks;
+}
+function pdfName() {
+  var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+  return "hoja-english-con-lucho-" + d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + ".pdf";
+}
+function wsPdf() {
+  if (pdfBusy || $("paper").hidden) return;
+  var btn = $("ws-pdf"), note = $("ws-pdfmsg"), stage = null;
+  pdfBusy = true; btn.disabled = true; note.textContent = "Creando el PDF\u2026";
+  loadPdfLibs().then(function () {
+    return document.fonts && document.fonts.ready;
+  }).then(function () {
+    // A4 portrait, 10 mm margins: 190 x 277 mm of content, 718 px wide.
+    // PAD px of spare room on each side keeps list numbers from being clipped.
+    var W = 718, PAD = 12, pageH = Math.floor(W * 277 / 190);
+    stage = document.createElement("div"); stage.className = "pdf-stage"; stage.id = "pdf-stage";
+    var sheet = $("paper").cloneNode(true);
+    sheet.removeAttribute("id"); sheet.hidden = false; sheet.classList.add("pdf");
+    stage.appendChild(sheet); document.body.appendChild(stage);
+    inlineSvgStyles(sheet);
+    var breaks = pdfBreaks(sheet, pageH), total = Math.ceil(sheet.scrollHeight);
+    var pdf = new window.jspdf.jsPDF({ unit: "mm", format: "a4", orientation: "portrait", compress: true });
+    var scale = Math.min(2, Math.max(1, window.devicePixelRatio || 1) * 1.5);
+    var chain = Promise.resolve(), first = true;
+    breaks.forEach(function (top, k) {
+      var h = Math.min((breaks[k + 1] || total), total) - top;
+      if (h <= 1) return;
+      chain = chain.then(function () {
+        note.textContent = "Creando el PDF\u2026 p\u00e1gina " + (k + 1) + " de " + breaks.length;
+        return window.html2canvas(sheet, {
+          x: -PAD, y: top, height: h, width: W + 2 * PAD, scale: scale, backgroundColor: "#ffffff", logging: false, windowWidth: 1024,
+          onclone: function (doc) { var st = doc.getElementById("pdf-stage"); if (st) { st.style.opacity = "1"; st.style.zIndex = "0"; } }
+        });
+      }).then(function (canvas) {
+        if (!first) pdf.addPage();
+        first = false;
+        var mm = 190 / W;
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 10 - PAD * mm, 10, (W + 2 * PAD) * mm, h * mm);
+        canvas.width = canvas.height = 0;   // free the memory right away
+      });
+    });
+    return chain.then(function () { pdf.save(pdfName()); });
+  }).then(function () {
+    note.textContent = "PDF descargado.";
+  }).catch(function (e) {
+    console.warn(e);
+    note.textContent = "No se pudo crear el PDF. Usa \u201cImprimir\u201d y elige \u201cGuardar como PDF\u201d.";
+  }).then(function () {
+    if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+    pdfBusy = false; btn.disabled = false;
+  });
+}
+$("ws-pdf").onclick = wsPdf;
+$("ws-print").onclick = function () { window.print(); };
 wsRand();
 
 drawProgress();

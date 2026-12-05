@@ -374,6 +374,13 @@ input.tcell.shown { font-style: italic; }
 .ws-key { margin-top: 28px; border-top: 2px dashed #888; padding-top: 16px; }
 .ws-key ol { margin: 4px 0 0; padding-left: 1.6em; }
 .ws-key li { margin-bottom: 8px; }
+.ws-out { margin: 0; }
+.ws-out .hint { color: var(--desk-muted); }
+/* Off-screen copy of the worksheet used to build the downloadable PDF:
+   fixed A4 width so it lays out the same on a phone and on a computer. */
+.pdf-stage { position: fixed; left: 0; top: 0; width: 718px; pointer-events: none; z-index: -1; opacity: 0; }
+.paper.pdf { border: 0; padding: 0; border-radius: 0; box-shadow: none; outline: 0; font-size: 12pt; }
+.paper.pdf .ws-key { border-top: 0; margin-top: 0; padding-top: 0; }
 
 @media print {
   :root { padding: 0; color-scheme: light; }

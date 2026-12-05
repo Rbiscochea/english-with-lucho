@@ -36,7 +36,7 @@ function serve() {
   // 2. The app
   const server = serve();
   const browser = await chromium.launch();
-  const page = await browser.newPage({ viewport: { width: 400, height: 900 } });
+  const page = await browser.newPage({ viewport: { width: 400, height: 900 }, acceptDownloads: true });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("**/three.min.js", (r) => r.fulfill({ body: "", contentType: "text/javascript" }));
@@ -64,6 +64,10 @@ function serve() {
 
   await page.click("#back"); await page.click("#back"); await page.click("#print"); await page.click("#ws-gen");
   ok((await page.textContent("#paper")).length > 1000, "printable worksheet is generated");
+  const [download] = await Promise.all([page.waitForEvent("download", { timeout: 60000 }), page.click("#ws-pdf")]);
+  const pdf = fs.readFileSync(await download.path());
+  const pages = (pdf.toString("latin1").match(/\/Type\s*\/Page[^s]/g) || []).length;
+  ok(pdf.slice(0, 5).toString() === "%PDF-" && pages >= 2 && /\.pdf$/.test(download.suggestedFilename()), `worksheet downloads as a PDF (${pages} pages)`);
   ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no horizontal scroll on a phone");
   ok(errors.length === 0, "no JavaScript errors" + (errors.length ? ": " + errors.join(" | ") : ""));
 
