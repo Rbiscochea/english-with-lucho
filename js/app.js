@@ -273,7 +273,7 @@ function Quiz(id, items, options, prompt) {
     var it = order[pos]; tries = 0; answered = false;
     $(id + "-prompt").innerHTML = prompt(it, null);
     $(id + "-opts").hidden = false;
-    $(id + "-opts").innerHTML = (it.opts ? shuffle(it.opts).map(function (v) { return {v: v, label: v}; }) : options).map(function (o) {
+    $(id + "-opts").innerHTML = (it.opts ? shuffle(it.opts).map(function (v) { return {v: v, label: v}; }) : typeof options === "function" ? options(it) : options).map(function (o) {
       return '<button class="opt" data-v="' + o.v + '">' + o.label + (o.sub ? "<small>" + o.sub + "</small>" : "") + "</button>";
     }).join("");
     $(id + "-msg").textContent = ""; $(id + "-msg").className = "msg";
@@ -1063,7 +1063,12 @@ var QTYO = [
   {v: "many", label: "many", sub: "muchos"}, {v: "much", label: "much", sub: "mucho"},
   {v: "a lot of", label: "a lot of", sub: "mucho / muchos"}
 ];
-Quiz("qty", QTY, QTYO, function (it, v) { return '<p class="wq">' + blankQ(it.q, v) + "</p>"; });
+// In "How ___ ...?" questions, many and much mean ¿cuántos? and ¿cuánto?, not muchos and mucho.
+var QTYH = QTYO.map(function (o) {
+  return o.v === "many" ? {v: o.v, label: o.label, sub: "¿cuántos/as?"} : o.v === "much" ? {v: o.v, label: o.label, sub: "¿cuánto/a?"} : o;
+});
+function qtyOpts(it) { return /^How ___/.test(it.q) ? QTYH : QTYO; }
+Quiz("qty", QTY, qtyOpts, function (it, v) { return '<p class="wq">' + blankQ(it.q, v) + "</p>"; });
 
 /* ---- Listen: recorded British voice, with the browser voice as a backup ---- */
 var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>';
