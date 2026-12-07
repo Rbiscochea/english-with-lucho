@@ -13,7 +13,7 @@ Ejercicios para aprender inglés, pensados para practicar en el móvil. Todo fun
 | **Gramática** | Do / does / would / can, futuro (going to y will), modales (should, can, could, would), cantidades (some, any, many, much, a lot of) y palabras de pregunta. |
 | **Leer y escribir** | Párrafos para conjugar, preposiciones con escenas en 3D y el clima. |
 | **Hoy** | La fecha de hoy en inglés y el progreso. |
-| **Hoja para imprimir** | Genera una hoja de ejercicios con su hoja de respuestas. |
+| **Hoja para imprimir** | Genera una hoja de ejercicios con su hoja de respuestas. Se puede descargar (archivo `.html` que se abre en cualquier móvil u ordenador) o imprimir y guardar como PDF. |
 
 Cada frase tiene un botón de altavoz con audio grabado (voz británica femenina, `bf_emma` de Kokoro) en dos velocidades: **lenta** (por defecto) y **normal**.
 

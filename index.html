@@ -221,7 +221,7 @@
   <div class="panel" id="m-sheet" hidden>
     <section class="sheet noprint" data-win="IMPRIMIR.EXE">
       <h2 style="margin:0">Crea una hoja de ejercicios</h2>
-      <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Para imprimirla usa Ctrl+P (Cmd+P en Mac): solo se imprime la hoja.</p>
+      <p class="hint">Elige qué incluir y pulsa "Generar hoja". Cada vez sale distinta. Después puedes descargarla o imprimirla (o guardarla como PDF) con los botones que aparecen debajo.</p>
       <fieldset class="group">
         <legend>Qué ejercicios incluir</legend>
         <div class="field">
@@ -262,6 +262,7 @@
       <div class="field"><label><input type="checkbox" id="ws-key" checked> Añadir hoja de respuestas en una página aparte</label></div>
       <div class="actions"><button class="primary" id="ws-gen">Generar hoja</button></div>
       <p class="msg" id="ws-msg" role="status" aria-live="polite"></p>
+      <div class="actions" id="ws-out" hidden><button class="primary" id="ws-dl" type="button">Descargar hoja</button><button id="ws-print" type="button">Imprimir / Guardar PDF</button></div>
     </section>
     <article class="paper" id="paper" hidden></article>
   </div>

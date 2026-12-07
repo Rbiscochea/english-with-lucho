@@ -1441,10 +1441,49 @@ function wsGen() {
   }
   if (on("ws-key")) html += '<div class="ws-key"><h2>Answer key</h2>' + key + "</div>";
   $("paper").innerHTML = html; $("paper").hidden = false;
-  msg.textContent = "Hoja lista. Usa Ctrl+P (Cmd+P en Mac) para imprimirla."; msg.className = "msg good";
+  msg.textContent = "Hoja lista. Descárgala o imprímela con los botones de abajo."; msg.className = "msg good";
+  $("ws-out").hidden = false;
   $("paper").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 $("ws-gen").onclick = wsGen;
+
+// The worksheet as a standalone HTML file: only the paper and the styles it uses, so it
+// opens, prints and saves as PDF on any device, even without internet for the drawings.
+function wsFile() {
+  var css = "", keep = /\.paper|\.ws-|\.wb|\.scene|\.sv-|\.wx-/;
+  [].forEach.call(document.styleSheets, function (sh) {
+    var rules; try { rules = sh.cssRules; } catch (e) { return; }
+    [].forEach.call(rules || [], function (r) { if (r.selectorText && keep.test(r.selectorText)) css += r.cssText + "\n"; });
+  });
+  var root = getComputedStyle(document.documentElement), vars = "";
+  ["--paper", "--paper-ink", "--paper-ball", "--font-display", "--font-body"].forEach(function (v) { vars += v + ":" + root.getPropertyValue(v) + ";"; });
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+    "<title>English con lucho - worksheet " + todayISO() + "</title>" +
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Jersey+15&display=swap">' +
+    "<style>:root{" + vars + "}*{box-sizing:border-box}body{margin:0;background:#fff;color:#141414}.paper{max-width:800px;margin:0 auto}" + css +
+    "@media print{.paper{padding:0;max-width:none}.ws-key{break-before:page;border-top:0;margin-top:0}}</style></head><body>" +
+    '<article class="paper">' + $("paper").innerHTML + "</article></body></html>";
+}
+function todayISO() {
+  var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+$("ws-dl").onclick = function () {
+  var name = "hoja-ingles-" + todayISO() + ".html";
+  var blob = new Blob([wsFile()], { type: "text/html;charset=utf-8" });
+  var url = URL.createObjectURL(blob), a = document.createElement("a");
+  if ("download" in a) {
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    $("ws-msg").textContent = "Descargada como " + name + ". Ábrela para verla o imprimirla."; $("ws-msg").className = "msg good";
+  } else {
+    window.open(url, "_blank");
+  }
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+};
+$("ws-print").onclick = function () {
+  try { window.print(); }
+  catch (e) { $("ws-msg").textContent = "Este navegador no deja imprimir desde aquí. Usa \"Descargar hoja\" y ábrela."; $("ws-msg").className = "msg bad"; }
+};
 wsRand();
 
 drawProgress();
